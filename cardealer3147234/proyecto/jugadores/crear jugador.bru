@@ -1,0 +1,31 @@
+meta {
+  name: crear jugador
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3010/jugadores
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id": 6,
+    "nombre": "lola",
+    "paisProcedencia": "Peru",
+    "numero": 2,
+    "posicion": "Delantero",
+    "goles": 432,
+    "asistencias": 23,
+    "minutosJugados": 23343,
+    "partidosJugados": 823,
+    "tarjetasAmarillas": 23,
+    "tarjetasRojas": 123
+  }
+}
+
+settings {
+  encodeUrl: true
+}

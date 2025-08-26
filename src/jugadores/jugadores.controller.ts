@@ -5,30 +5,34 @@ import { UpdateJugadoreDto } from './dto/update-jugadore.dto';
 
 @Controller('jugadores')
 export class JugadoresController {
-  constructor(private readonly jugadoresService: JugadoresService) {}
+  constructor(private readonly jugadoreService: JugadoresService) {}
 
   @Post()
-  create(@Body() createJugadoreDto: CreateJugadoreDto) {
-    return this.jugadoresService.create(createJugadoreDto);
+  create(@Body() body:any) {
+    return this.
+           jugadoreService.
+           create(body);
   }
 
   @Get()
   findAll() {
-    return this.jugadoresService.findAll();
+    //va a retornar todo 
+    // el arrgelo de clientes
+    return this.jugadoreService.findAll();
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.jugadoresService.findOne(+id);
+    return this.jugadoreService.findOne(+id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateJugadoreDto: UpdateJugadoreDto) {
-    return this.jugadoresService.update(+id, updateJugadoreDto);
+  update(@Param('id') id: string, @Body() updateEquipoDto: UpdateJugadoreDto) {
+    return this.jugadoreService.update(+id, UpdateJugadoreDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.jugadoresService.remove(+id);
+    return this.jugadoreService.remove(+id);
   }
 }

@@ -8,12 +8,16 @@ export class EquiposController {
   constructor(private readonly equiposService: EquiposService) {}
 
   @Post()
-  create(@Body() createEquipoDto: CreateEquipoDto) {
-    return this.equiposService.create(createEquipoDto);
+  create(@Body() body:any) {
+    return this.
+           equiposService.
+           create(body);
   }
 
   @Get()
   findAll() {
+    //va a retornar todo 
+    // el arrgelo de clientes
     return this.equiposService.findAll();
   }
 
@@ -32,3 +36,4 @@ export class EquiposController {
     return this.equiposService.remove(+id);
   }
 }
+
