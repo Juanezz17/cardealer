@@ -10,14 +10,51 @@ export class BrandsService {
 
 
   async create(createBrandDto: CreateBrandDto) {
-    return await this.prisma.brands.create({
-      data: createBrandDto
-  })
+    const brand = await this.prisma.brands.findFirst({
+      where: { name: createBrandDto.name }
+    });
+    if (brand
+
+    ) {
+      throw new HttpException(
+        {
+          success: false,
+          error: 'Brand already exists'
+        },
+        404
+      
+      );
+    } else {
+      const BrandCreada = await this.prisma.brands.create({
+        data: createBrandDto
+      });
+    }
+  
+    return {
+      "success": true,
+      "brand": createBrandDto
+    };
   }
-  findAll() {
-    return this.prisma.brands.findMany({
-      orderBy: [{name : 'asc'}]
-    })
+
+  async findAll() {
+    const resultadosBrands = await this.prisma.brands.findMany({
+      orderBy: [{name : 'desc'}]
+    });
+    // Si no hay marcas en bd
+    if (resultadosBrands.length === 0) {
+      throw new HttpException(
+        {
+          success: false,
+          error: 'brands empty'
+        },
+        404
+      );
+    }else{
+      return {
+        "success": true,
+        "brands": resultadosBrands
+      }
+    }
   }
 
   async findOne(id: number) {
@@ -40,11 +77,45 @@ export class BrandsService {
     }
   }
 
-  update(id: number, updateBrandDto: UpdateBrandDto) {
-    return `This action updates a #${id} brand`;
+  async update(id: number, updateBrandDto: UpdateBrandDto) {
+    const brand = await this.prisma.brands.findUnique({
+      where: { id }
+    });
+    if (!brand) {
+      throw new HttpException(
+        {
+          status: 404,
+          error: 'Brand not found'
+        }, 404
+      );
+    }
+    await this.prisma.brands.update({
+      where: { id },
+      data: updateBrandDto
+    });
+    return {
+      "success": true,
+      "update_id": id
+    };
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} brand`;
+  async remove(id: number) {
+    const brand = await this.findOne(id);
+    if (!brand) {
+      throw new HttpException(
+        {
+          success: false,
+          error: 'brand to delete not found'
+        },
+        404
+      );
+    }
+    await this.prisma.brands.delete({
+      where: { id: id }
+    });
+    return {
+      "success": true,
+      "deleted_id": id
+    };
   }
 }
